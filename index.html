@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiloBoutique - Tu estilo, nuestra pasión</title>
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="estilo.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+    <!-- Fondo animado con emoticonos -->
+    <div class="bg-animation" id="emojiBackground"></div>
+    
+    <!-- Contenido principal -->
+    <div class="container-main">
+        <!-- Logo de la tienda -->
+        <div class="logo-container">
+            <img src="img/logo.png" alt="LiloBoutique Logo" class="logo-animation">
+            <h1 class="store-name mt-4">LiloBoutique</h1>
+            <p class="store-slogan">Donde la moda encuentra tu esencia</p>
+        </div>
+        
+        <!-- Spinner de carga -->
+        <div class="spinner-container">
+            <div class="spinner"></div>
+        </div>
+        
+        <!-- Texto de carga -->
+        <div class="loading-text">
+            Preparando las últimas tendencias
+            <span class="loading-dots"></span>
+        </div>
+        
+        <!-- Mensajes temáticos -->
+        <div class="theme-messages">
+            <div class="message">
+                <i class="fas fa-tshirt emoji-decor"></i>
+                Descubre nuestra colección exclusiva de primavera-verano 2024
+                <i class="fas fa-shoe-prints emoji-decor"></i>
+            </div>
+            
+            <div class="message">
+                <i class="fas fa-gem emoji-decor"></i>
+                Calidad y estilo en cada prenda que ofrecemos
+                <i class="fas fa-heart emoji-decor"></i>
+            </div>
+            
+            <div class="message">
+                <i class="fas fa-truck emoji-decor"></i>
+                Envíos rápidos a todo el país
+                <i class="fas fa-percent emoji-decor"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Crear emoticonos animados en el fondo
+        function createEmojis() {
+            const emojis = ['👗', '👠', '👕', '👖', '🧥', '👜', '👒', '👟', '🥿', '👡', '🎽', '🩳', '🧦', '👙', '🩱', '🧤', '🎩', '💍', '💄', '👛'];
+            const bg = document.getElementById('emojiBackground');
+            
+            for (let i = 0; i < 30; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'emoji';
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // Posición aleatoria
+                emoji.style.left = Math.random() * 100 + 'vw';
+                emoji.style.animationDelay = Math.random() * 15 + 's';
+                emoji.style.animationDuration = (10 + Math.random() * 10) + 's';
+                emoji.style.fontSize = (1 + Math.random() * 2) + 'rem';
+                
+                bg.appendChild(emoji);
+            }
+        }
+        
+        // Redireccionar después de 10 segundos
+        function redirectToLogin() {
+            setTimeout(() => {
+                window.location.href = 'login.php';
+            }, 10000); // 10 segundos
+        }
+        
+        // Cambiar mensajes cada 3 segundos
+        let currentMessage = 0;
+        const messages = [
+            "Cargando las mejores marcas...",
+            "Preparando descuentos exclusivos...",
+            "Organizando nuevas colecciones...",
+            "Verificando últimas tendencias...",
+            "Listo para mostrarte la moda..."
+        ];
+        
+        function rotateMessages() {
+            const loadingText = document.querySelector('.loading-text');
+            const dots = document.querySelector('.loading-dots');
+            
+            setInterval(() => {
+                loadingText.innerHTML = `${messages[currentMessage]} <span class="loading-dots"></span>`;
+                currentMessage = (currentMessage + 1) % messages.length;
+            }, 3000);
+        }
+        
+        // Inicializar cuando la página cargue
+        document.addEventListener('DOMContentLoaded', () => {
+            createEmojis();
+            redirectToLogin();
+            rotateMessages();
+            
+            // Mostrar tiempo restante
+            let timeLeft = 10;
+            const countdown = setInterval(() => {
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
